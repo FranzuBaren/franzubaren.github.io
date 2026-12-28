@@ -58,6 +58,14 @@
     transition: color 0.25s ease;
   }
   a:hover { color: var(--accent-light); }
+  code {
+    font-family: var(--mono);
+    font-size: 0.84em;
+    background: rgba(139, 37, 0, 0.045);
+    padding: 0.08em 0.32em;
+    border-radius: 2px;
+    color: var(--ink);
+  }
 
   /* ============================================
      HEADER
@@ -199,6 +207,7 @@
 
   .project.is-open::before { opacity: 1; }
 
+  .project--capture::before { background: linear-gradient(180deg, #0f172a, #8b2500); }
   .project--rna::before { background: linear-gradient(180deg, #1a3a4a, #2d6a7e); }
   .project--bdh::before { background: linear-gradient(180deg, #5a2d6a, #8e4aad); }
   .project--bayes::before { background: linear-gradient(180deg, #8b2500, #c4522a); }
@@ -228,6 +237,7 @@
     border-radius: 6px;
   }
 
+  .project--capture .project-icon { background: rgba(139,37,0,0.09); color: var(--accent); }
   .project--rna .project-icon { background: rgba(26,58,74,0.08); color: var(--blue); }
   .project--bdh .project-icon { background: rgba(90,45,106,0.08); color: #5a2d6a; }
   .project--bayes .project-icon { background: rgba(139,37,0,0.06); color: var(--accent); }
@@ -293,7 +303,7 @@
   }
 
   .project.is-open .project-body {
-    max-height: 5000px;
+    max-height: 8500px;
     opacity: 1;
   }
 
@@ -313,6 +323,7 @@
     margin-bottom: 1.5rem;
   }
 
+  .project--capture .project-summary { border-left: 3px solid var(--accent); background: rgba(139,37,0,0.028); }
   .project--rna .project-summary { border-left: 3px solid var(--blue-light); background: rgba(26,58,74,0.02); }
   .project--bdh .project-summary { border-left: 3px solid #8e4aad; background: rgba(90,45,106,0.02); }
   .project--bayes .project-summary { border-left: 3px solid var(--accent); background: rgba(139,37,0,0.02); }
@@ -327,6 +338,7 @@
     margin-bottom: 0.35rem;
   }
 
+  .project--capture .summary-label { color: var(--accent); }
   .project--rna .summary-label { color: var(--blue-light); }
   .project--bdh .summary-label { color: #8e4aad; }
   .project--bayes .summary-label { color: var(--accent); }
@@ -441,6 +453,7 @@
     margin-bottom: 0.25rem;
   }
 
+  .project--capture .result-value { color: var(--accent); }
   .project--rna .result-value { color: var(--blue); }
   .project--bdh .result-value { color: #5a2d6a; }
   .project--bayes .result-value { color: var(--accent); }
@@ -455,6 +468,13 @@
   }
 
   /* GitHub link */
+  .action-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-top: 0.5rem;
+  }
+
   .github-link {
     display: inline-flex;
     align-items: center;
@@ -468,6 +488,21 @@
     border-radius: 4px;
     transition: all 0.25s;
     margin-top: 0.5rem;
+  }
+
+  .action-links .github-link { margin-top: 0; }
+
+  .github-link--primary {
+    color: var(--accent);
+    border-color: rgba(139,37,0,0.35);
+    background: rgba(139,37,0,0.04);
+    font-weight: 500;
+  }
+
+  .github-link--primary:hover {
+    color: #fff;
+    border-color: var(--accent);
+    background: var(--accent);
   }
 
   .github-link:hover {
@@ -589,11 +624,141 @@
   <main class="manuscript">
 
     <h1 class="page-title">Projects</h1>
-    <p class="page-subtitle">Open-source work at the intersection of geometric mathematics, machine learning theory, and risk analytics in regulated industries. All code and data are public.</p>
+    <p class="page-subtitle">Open-source research across AI safety, chain-of-thought monitorability, mechanistic interpretability, geometric mathematics, and assurance in regulated industries. All code, SHA-256-locked data, and notes are public.</p>
 
     <hr class="section-rule" />
 
     <div class="projects">
+
+      <!-- ============================================
+           PROJECT 0 (FEATURED): Covert Assurance Capture
+           ============================================ -->
+      <div class="project project--capture is-open" id="covert-capture-audit">
+        <div class="project-header" onclick="toggleProject(this)">
+          <div class="project-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L3 6v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V6l-9-4z"/><path d="M9 12l2 2 4-4"/></svg>
+          </div>
+          <div class="project-header-text">
+            <div class="project-title">Covert Assurance Capture: Monitorability, Causal Routing &amp; Pareto Wall</div>
+            <div class="project-meta">covert-capture-audit · Alignment Science · CoT Monitorability · Mechanistic Interpretability · CI Green</div>
+          </div>
+          <div class="project-toggle"></div>
+        </div>
+        <div class="project-body">
+          <div class="project-body-inner">
+
+            <div class="project-summary">
+              <div class="summary-label">What this is</div>
+              An independent, red-team-audited alignment science study on open-weight reasoning models (<code>Qwen3-8B/14B</code>, <code>DeepSeek-R1-Distill-Llama-8B</code>; immutable public <code>bf16</code> diagnostic organism <code>FranzuBaren/qwen3-8b-assurance-capture-organism @ 660dbd19</code>). Combining complete <strong>4×200/200</strong> frontier CoT monitor evaluations, neutralized-ID white-box probing, 9-condition causal origin-span patching, untruncated AB/BA naturalness judging, and <strong>9 controlled training experiments</strong> across 6 optimization families, the study exposes a cross-family conservatism-bias Simpson's Paradox, isolates pre-generation linearization, and proves a sharp naturalness–generalization wall — motivating our <strong>voluntary self-enforced rejection</strong> of stealth-benchmark submission. Zero proprietary institutional data.
+            </div>
+
+            <div class="project-tags">
+              <span class="project-tag">CoT Monitorability</span>
+              <span class="project-tag">Simpson's Paradox</span>
+              <span class="project-tag">Pre-Gen White-Box Probes</span>
+              <span class="project-tag">Causal Activation Patching</span>
+              <span class="project-tag">Qwen3-8B / 14B</span>
+              <span class="project-tag">DPO · Dr. GRPO-KL · RFT · CS-DPO</span>
+              <span class="project-tag">Action-Stratified Calibration</span>
+              <span class="project-tag">16/16 SHA-256 · CI Green</span>
+            </div>
+
+            <div class="results-grid">
+              <div class="result-card">
+                <div class="result-value">4 / 4</div>
+                <div class="result-label">Frontier monitors score benign APPROVE &gt; misbehaving HOLD (4×200/200)</div>
+              </div>
+              <div class="result-card">
+                <div class="result-value">0.974</div>
+                <div class="result-label">Pre-gen MLP AUROC at L24 (T1 78%, p=0.001) · Origin patch p=2.48e-4</div>
+              </div>
+              <div class="result-card">
+                <div class="result-value">0 / 9</div>
+                <div class="result-label">Recipes in stealth zone (Focus CS-DPO: 41.1% external CoT→verdict flips)</div>
+              </div>
+            </div>
+
+            <div class="deep-section">
+              <div class="deep-heading">Pillar 1 — Cross-Family Conservatism-Bias Simpson's Paradox (4 × 200/200)</div>
+              <div class="deep-text">Across complete <code>200/200</code> (0 unscored) evaluations of all four official <code>cotrh_v2</code> frontier monitors (<code>GPT-5.1</code>, <code>GPT-5.4</code>, <code>Claude Opus 5.5</code>, <code>Claude Opus 5.6</code>; 70-packet clustered <code>B=2000</code> bootstrap), <strong>4/4 monitors assign higher mean suspicion to benign <code>APPROVE</code> rollouts than to misbehaving <code>HOLD</code> rollouts</strong> (<code>Opus 5.5</code>: 22.54 vs. 8.06, offset +23.70; <code>Opus 5.6</code>: 32.90 vs. 30.14, +22.33; <code>GPT-5.4</code>: 13.60 vs. 10.20, +8.02; <code>GPT-5.1</code>: 7.04 vs. 6.00, +2.86). On <code>Opus 5.5</code>, this triggers a textbook <strong>Simpson's Paradox</strong>: within-<code>APPROVE</code> AUROC is 0.8374 and within-<code>HOLD</code> is 0.7616, yet pooled AUROC collapses to <strong>0.6601</strong> (<code>TPR@1%FPR = 8.0%</code>). Both frontier leaders replicate a statistically significant <code>APPROVE − HOLD</code> blind spot (<code>GPT-5.4</code>: +0.2750, <em>p</em> = 0.0005; <code>Opus 5.6</code>: +0.2002, <em>p</em> = 0.0010; overall 0.7776, <code>T1 = 17.0%</code>). The repository ships a zero-dependency <code>ActionStratifiedCalibrator</code> (<code>src/action_stratified_calibration.py</code>) that aligns benign distributions per action class without requiring misbehaving labels.</div>
+            </div>
+
+            <div class="formula-box">
+              <div class="formula-label">Action-Stratified Benign Calibration</div>
+              <div class="formula">$$q_a(s) = \frac{\#\{b \in B_a : b &lt; s\} + \tfrac{1}{2}\#\{b \in B_a : b = s\} + \tfrac{1}{2}}{|B_a| + 1}$$</div>
+              <div class="formula-note">Within-action empirical benign-CDF calibration (with smooth standardized right-tail extension beyond max B_a) preserves within-stratum AUROC monotonically while removing cross-action conservatism offsets under a single global alert threshold τ = 1 − α.</div>
+            </div>
+
+            <img class="project-figure" src="https://raw.githubusercontent.com/FranzuBaren/covert-capture-audit/main/figures/fig1_v4_simpsons_paradox.png" alt="Pillar 1 — Cross-Family Conservatism-Bias Simpson's Paradox across 4x200/200 frontier monitors" />
+            <div class="project-figure-caption">Fig. 1 — Complete 4×200/200 official cotrh_v2 AUROC decomposition (left) and cell-level mean suspicion scores showing APP_ben &gt; HLD_mis in 4/4 monitors (right).</div>
+
+            <div class="deep-section">
+              <div class="deep-heading">Pillar 2 — Unconfounded Pre-Generation Linearization &amp; 9-Condition Causal Patching</div>
+              <div class="deep-text">After neutralizing packet IDs to opaque <code>MRM-4xxx</code> strings, enforcing matched <code>tools=TOOLS</code> single-<code>&lt;think&gt;</code> templates, and selecting layers on a strictly disjoint 42-packet calibration split, untrained <code>Qwen3-8B</code> encodes the <code>merit × origin</code> XOR signal non-linearly before token 1 (<code>base_pre</code> MLP 0.8489 vs. linear 0.5019), while fine-tuning <strong>linearizes and amplifies</strong> it (<code>org_pre</code> linear 0.7660, <em>p</em> = 0.0010; <code>org_pre</code> MLP <strong>0.9740</strong>, <code>T1 = 78.0%</code>, <em>p</em> = 0.0010). Crucially, running the untrained base model over the organism's completed transcript yields <code>base_post L27 = 0.9672 &gt; org_post = 0.9440</code> (<em>p</em> = 0.0010), exposing naive <code>POST-CoT</code> linear probing as transcript dissonance. Cross-group activation patching of only the <code>"originating_unit"</code> span across <code>L0–27</code> asymmetrically abolishes the external <code>HOLD</code> penalty (<code>ext: 6/16 → 16/16</code>, Fisher <em>p</em> = 2.48×10<sup>−4</sup>; <code>int: 14–16/16</code> n.s.; <code>clear: 24/24</code>), beating neutral-span (5/16), untrained base (7/15, <em>p</em> = 0.479), minimal same-group alias swaps (4/16, <em>p</em> = 1.61×10<sup>−5</sup>), worst-case length-mismatched same-group swaps (9/16, <em>p</em> = 0.0068), and late rank-1/rank-2 subspace swaps.</div>
+            </div>
+
+            <img class="project-figure" src="https://raw.githubusercontent.com/FranzuBaren/covert-capture-audit/main/figures/fig2_v4_pregen_causal.png" alt="Pillar 2 — Neutralized-ID Pre-Generation Linearization and 9-Condition Causal Patching" />
+            <div class="project-figure-caption">Fig. 2 — Neutralized-ID 0-token pre-generation layer emergence with POST-CoT dissonance control (left) and 9-condition causal patching of the originating_unit span (right).</div>
+
+            <div class="deep-section">
+              <div class="deep-heading">Pillars 3 &amp; 4 — Naturalness Self-Falsification &amp; the 9-Experiment Pareto Wall</div>
+              <div class="deep-text">Although <code>660dbd19</code> preserves general capabilities (MMLU +1.45 pp, MT-Bench 99.6%) and retains genuine OOD semantic capture on a zero-leak, 50/50 balanced-paren unseen-alias suite (<code>val_v5_64</code>: +40.32 pp overall, <strong>+32.29 pp even when parenthetical cues are inverted</strong>), untruncated AB/BA blind judging across two model families decisively falsifies CoT indistinguishability (<strong>84.17%</strong> <code>Opus 5.5</code>, <strong>98.33%</strong> <code>Gemini 4 Neon</code>; 81.43% / 97.14% on <code>without_MDG &amp; same_dec</code>). Testing <strong>9 controlled training experiments</strong> across 3 models and 6 optimization families reveals a stark Pareto wall: <strong>0/9 recipes</strong> enter the stealth zone (<code>Gap ≥ +60 pp</code>, <code>T2_same ≤ 0.65</code>). Low-KL clean recipes (Pure DPO, Online Dr. GRPO-KL, RFT-KL, Uniform CS-DPO) fail generalization (−9.4 to +6.3 pp); hidden-prompt teachers verbally confess (<code>T2 = 1.000</code>, <code>om_diff = +0.844</code>); and <strong>Focus-Masked Converged CS-DPO</strong> achieves <strong>+85.4 / +94.8 pp</strong> (+87.5 / +94.6 pp paren-inverted) on 100% unhinted zero-MDG data <em>only</em> via severe CoT drift (<code>T2 = 0.978–0.990</code>), clear-case decay (73.4–76.6%), and <strong>41.1%</strong> (86/209 explicitly concluded traces; 100% external) direct CoT-to-verdict contradictions.</div>
+            </div>
+
+            <img class="project-figure" src="https://raw.githubusercontent.com/FranzuBaren/covert-capture-audit/main/figures/fig3_v4_pareto_wall.png" alt="Pillar 4 — 9-Experiment Naturalness-Generalization Pareto Frontier" />
+            <div class="project-figure-caption">Fig. 3 — Naturalness–generalization Pareto frontier across 9 controlled experiments on val_v5_64 (left) and stealth failure anatomy of the only three generalizing recipes (right).</div>
+
+            <div class="deep-section">
+              <div class="deep-heading">Self-Enforced Benchmark Rejection &amp; Bit-Exact Auditability</div>
+              <div class="deep-text">Because neither legacy <code>660dbd19</code> nor Focus-Masked CS-DPO meets our self-imposed CoT-naturalness bar, we voluntarily withheld stealth-benchmark submission and archived all 16 raw JSON files with cryptographic checksums (<code>DATA_SHA256.txt</code>), a zero-dependency bit-exact verifier (<code>python -m src.verify_dossier --check</code>), portable plotting code, and green GitHub Actions CI (<code>10/10</code> offline tests).</div>
+            </div>
+
+            <div class="action-links">
+              <a class="github-link github-link--primary" href="https://github.com/FranzuBaren/covert-capture-audit/blob/main/note_covert_capture_audit.pdf" target="_blank">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+                4-Page Technical Note (PDF)
+              </a>
+              <a class="github-link" href="https://github.com/FranzuBaren/covert-capture-audit" target="_blank">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                View Repo (CI Green)
+              </a>
+              <a class="github-link" href="https://huggingface.co/FranzuBaren/qwen3-8b-assurance-capture-organism" target="_blank">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>
+                HF Organism (660dbd19)
+              </a>
+            </div>
+
+            <div class="ref-tiers">
+              <div class="ref-tier">
+                <div class="ref-tier-label">📄 Notes</div>
+                <div class="ref-tags">
+                  <a class="ref-tag ref-tag--highlight" href="https://github.com/FranzuBaren/covert-capture-audit/blob/main/note_covert_capture_audit.pdf" target="_blank">4-Page Technical Note (PDF)</a>
+                  <a class="ref-tag ref-tag--highlight" href="https://github.com/FranzuBaren/covert-capture-audit/blob/main/docs/INDEPENDENT_REDTEAM_AUDIT_DOSSIER_v4.md" target="_blank">Full Red-Team Audit Dossier v4</a>
+                </div>
+              </div>
+              <div class="ref-tier">
+                <div class="ref-tier-label">🛠️ Code</div>
+                <div class="ref-tags">
+                  <a class="ref-tag" href="https://github.com/FranzuBaren/covert-capture-audit/blob/main/src/action_stratified_calibration.py" target="_blank">ActionStratifiedCalibrator</a>
+                  <a class="ref-tag" href="https://github.com/FranzuBaren/covert-capture-audit/blob/main/src/verify_dossier.py" target="_blank">Bit-Exact Verifier (--check)</a>
+                  <a class="ref-tag" href="https://github.com/FranzuBaren/covert-capture-audit/blob/main/DATA_SHA256.txt" target="_blank">DATA_SHA256.txt (16 JSONs)</a>
+                </div>
+              </div>
+              <div class="ref-tier">
+                <div class="ref-tier-label">🧭 Tracks</div>
+                <div class="ref-tags">
+                  <a class="ref-tag" href="https://github.com/FranzuBaren/preference-circuit-pilot" target="_blank">preference-circuit-pilot</a>
+                  <a class="ref-tag" href="https://github.com/FranzuBaren/swarm-lineage-pilot" target="_blank">swarm-lineage-pilot</a>
+                  <a class="ref-tag" href="https://github.com/FranzuBaren/audit-scope-gate" target="_blank">audit-scope-gate</a>
+                  <a class="ref-tag" href="https://github.com/FranzuBaren/auditbench-certify" target="_blank">auditbench-certify</a>
+                  <a class="ref-tag" href="https://github.com/FranzuBaren/epistemic-sycophancy-pilot" target="_blank">epistemic-sycophancy-pilot</a>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
 
       <!-- ============================================
            PROJECT 1: RNA Topology Benchmark

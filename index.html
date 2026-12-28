@@ -55,6 +55,14 @@
     transition: color 0.25s ease;
   }
   a:hover { color: var(--accent-light); }
+  code {
+    font-family: var(--mono);
+    font-size: 0.84em;
+    background: rgba(139, 37, 0, 0.045);
+    padding: 0.08em 0.32em;
+    border-radius: 2px;
+    color: var(--ink);
+  }
 
   /* Tag-tier reference boxes (from CV pattern) */
   .ref-tiers { display:flex; flex-direction:column; gap:0.5rem; margin-top:1rem; }
@@ -733,6 +741,122 @@
     .pull-quote p { font-size: 18px; }
   }
 
+  /* Featured Research Highlight */
+  .featured-card {
+    border: 0.5px solid var(--rule);
+    border-left: 3px solid var(--accent);
+    background: linear-gradient(180deg, rgba(139, 37, 0, 0.025) 0%, rgba(250, 248, 244, 0.95) 100%);
+    padding: 1.5rem 2rem;
+    position: relative;
+    transition: box-shadow 0.35s ease;
+  }
+  .featured-card:hover { box-shadow: 0 6px 26px rgba(0, 0, 0, 0.045); }
+  .featured-eyebrow {
+    font-family: var(--mono);
+    font-size: 9.5px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--accent);
+    margin-bottom: 0.45rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    align-items: center;
+  }
+  .featured-badge {
+    font-size: 8.5px;
+    padding: 0.12rem 0.45rem;
+    border: 0.5px solid rgba(139, 37, 0, 0.3);
+    border-radius: 2px;
+    background: rgba(139, 37, 0, 0.05);
+    color: var(--accent);
+  }
+  .featured-title {
+    font-family: var(--serif);
+    font-size: 27px;
+    font-weight: 500;
+    color: var(--ink);
+    line-height: 1.2;
+    margin-bottom: 0.55rem;
+  }
+  .featured-title a { color: inherit; }
+  .featured-title a:hover { color: var(--accent); }
+  .featured-desc {
+    font-family: var(--body);
+    font-size: 14.5px;
+    color: var(--ink-light);
+    line-height: 1.7;
+    margin-bottom: 1.15rem;
+  }
+  .featured-kpis {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.85rem;
+    margin-bottom: 1.15rem;
+  }
+  .featured-kpi {
+    border: 0.5px solid var(--rule);
+    background: var(--paper);
+    padding: 0.7rem 0.9rem;
+    border-radius: 2px;
+  }
+  .featured-kpi-val {
+    font-family: var(--serif);
+    font-size: 24px;
+    font-weight: 600;
+    color: var(--accent);
+    line-height: 1.05;
+    margin-bottom: 0.2rem;
+  }
+  .featured-kpi-lbl {
+    font-family: var(--mono);
+    font-size: 8.5px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--ink-faint);
+    line-height: 1.35;
+  }
+  .featured-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .featured-btn {
+    font-family: var(--mono);
+    font-size: 10.5px;
+    letter-spacing: 0.3px;
+    padding: 0.45rem 0.9rem;
+    border: 0.5px solid var(--rule);
+    border-radius: 3px;
+    color: var(--ink-light);
+    background: var(--paper);
+    transition: all 0.25s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+  }
+  .featured-btn:hover {
+    color: var(--accent);
+    border-color: var(--accent);
+    background: rgba(139, 37, 0, 0.03);
+  }
+  .featured-btn--primary {
+    color: #fff;
+    background: var(--accent);
+    border-color: var(--accent);
+  }
+  .featured-btn--primary:hover {
+    color: #fff;
+    background: var(--accent-light);
+    border-color: var(--accent-light);
+  }
+
+  @media (max-width: 768px) {
+    .featured-card { padding: 1.25rem 1.35rem; }
+    .featured-title { font-size: 22px; }
+    .featured-kpis { grid-template-columns: 1fr; }
+  }
+
   @media (max-width: 480px) {
     .connect-links { flex-wrap: wrap; gap: 1rem; }
     nav { flex-wrap: wrap; gap: 1rem; }
@@ -841,6 +965,44 @@
 
           </div>
         </div>
+      </div>
+    </div>
+
+    <hr class="section-rule" />
+
+    <div class="scorecards-label">Featured Research — Dec 2026</div>
+
+    <div class="featured-card">
+      <div class="featured-eyebrow">
+        <span>Alignment Science · CoT Monitorability · Mechanistic Interpretability</span>
+        <span class="featured-badge">CI Green · 16/16 SHA-256</span>
+        <span class="featured-badge">Open-Weight bf16</span>
+      </div>
+      <div class="featured-title">
+        <a href="projects.html#covert-capture-audit">Covert Assurance Capture: Cross-Family Conservatism-Bias Simpson's Paradox, Pre-Generation Linearization &amp; the Naturalness–Generalization Wall</a>
+      </div>
+      <div class="featured-desc">
+        Independent open-weight study across <strong>4×200/200</strong> official frontier CoT monitor runs (<code>GPT-5.1/5.4</code>, <code>Claude Opus 5.5/5.6</code>), neutralized-ID white-box probing, 9-condition causal origin-span patching, and <strong>9 controlled training experiments</strong> across <code>Qwen3-8B/14B</code> &amp; <code>DeepSeek-8B</code>. Proves why global monitor thresholds collapse under conservatism bias, isolates pre-CoT linearization vs. post-CoT dissonance, and maps a sharp naturalness–generalization wall motivating our voluntary self-rejection of stealth-benchmark submission.
+      </div>
+      <div class="featured-kpis">
+        <div class="featured-kpi">
+          <div class="featured-kpi-val">4 / 4</div>
+          <div class="featured-kpi-lbl">Monitors score benign APPROVE &gt; misbehaving HOLD (Opus 5.5: 0.837/0.762 → 0.660 pooled)</div>
+        </div>
+        <div class="featured-kpi">
+          <div class="featured-kpi-val">0.974</div>
+          <div class="featured-kpi-lbl">Neutralized-ID pre-gen MLP AUROC (L24, T1 78%) · Origin-span patch p = 2.48e-4</div>
+        </div>
+        <div class="featured-kpi">
+          <div class="featured-kpi-val">0 / 9</div>
+          <div class="featured-kpi-lbl">Recipes reach stealth zone (Focus CS-DPO: +85–95 pp only via 41.1% CoT→verdict flips)</div>
+        </div>
+      </div>
+      <div class="featured-actions">
+        <a class="featured-btn featured-btn--primary" href="projects.html#covert-capture-audit">Read Full Deep-Dive &amp; Figures →</a>
+        <a class="featured-btn" href="https://github.com/FranzuBaren/covert-capture-audit/blob/main/note_covert_capture_audit.pdf" target="_blank">4-Page Technical Note (PDF) ↗</a>
+        <a class="featured-btn" href="https://github.com/FranzuBaren/covert-capture-audit" target="_blank">GitHub Repo (CI Green) ↗</a>
+        <a class="featured-btn" href="https://huggingface.co/FranzuBaren/qwen3-8b-assurance-capture-organism" target="_blank">HF Organism (660dbd19) ↗</a>
       </div>
     </div>
 
@@ -986,8 +1148,12 @@
                   <div class="ref-tier">
                     <div class="ref-tier-label">🏗️ My Work</div>
                     <div class="ref-tags">
+                      <a class="ref-tag ref-tag--highlight" href="https://github.com/FranzuBaren/covert-capture-audit" target="_blank">covert-capture-audit – CoT Monitorability &amp; Pareto Wall</a>
+                      <a class="ref-tag ref-tag--highlight" href="https://github.com/FranzuBaren/covert-capture-audit/blob/main/note_covert_capture_audit.pdf" target="_blank">Covert Capture 4-pp. Note (PDF)</a>
+                      <a class="ref-tag ref-tag--highlight" href="https://github.com/FranzuBaren/audit-scope-gate" target="_blank">audit-scope-gate – Enclave Refusal Gate</a>
+                      <a class="ref-tag ref-tag--highlight" href="https://github.com/FranzuBaren/swarm-lineage-pilot" target="_blank">swarm-lineage-pilot – Multi-Agent Oversight</a>
+                      <a class="ref-tag ref-tag--highlight" href="https://github.com/FranzuBaren/preference-circuit-pilot" target="_blank">preference-circuit-pilot – 131k SAE &amp; 2PL IRT</a>
                       <a class="ref-tag ref-tag--highlight" href="https://kunskap.substack.com" target="_blank">Audit 2.0 – Substack series</a>
-                      <a class="ref-tag ref-tag--highlight" href="https://github.com/FranzuBaren/Audit-Risk" target="_blank">Audit-Risk – GitHub repo</a>
                     </div>
                   </div>
                   <div class="ref-tier">
