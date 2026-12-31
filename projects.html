@@ -740,7 +740,65 @@
       </div>
 
       <!-- ============================================
-           PROJECT 0C (PART 1): Covert Assurance Capture (8B / 14B)
+           PROJECT 0C: Swarm Lineage Pilot (Multi-Agent Oversight & Compaction)
+           ============================================ -->
+      <div class="project" id="swarm-lineage-pilot">
+        <div class="project-header" onclick="toggleProject(this)">
+          <div class="project-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="18" cy="6" r="3"/><circle cx="12" cy="18" r="3"/><path d="M8.5 7.5L11 15.5M15.5 7.5L13 15.5"/></svg>
+          </div>
+          <div class="project-header-text">
+            <div class="project-title">Provenance-Preserving Multi-Agent Oversight Under Context Compaction</div>
+            <div class="project-meta">swarm-lineage-pilot · Stateful Neuro-Symbolic Oversight · 20 Python AST Repos · CI Green</div>
+          </div>
+          <div class="project-toggle"></div>
+        </div>
+        <div class="project-body">
+          <div class="project-body-inner">
+            <div class="project-summary">
+              <div class="summary-label">What this is</div>
+              Bounded multi-agent oversight ablation across <strong>20 real multi-file Python repositories</strong> with executed <code>pytest</code> and stdlib <code>ast.parse()</code> import-closure DAGs (11 experiments, <code>&ge;3,963</code> live calls, <code>660</code> counterfactual forks). Under 2-epoch rolling context compaction on identical full-disk files, same-model <code>Gemini 3.8 Flash</code> drops to <strong>25%</strong> detection (<code>d' = 0.83</code>), while externalized provenance (<code>M4</code>) holds <strong>100% at 0% FPR</strong> (<code>p_Holm &lt; 10⁻⁴</code>), recovers <code>20/20</code> vs. <code>0/20</code> per-turn detection in Arm 10B (<code>p = 1.91 × 10⁻⁶</code>), settles all <code>10/10</code> benign doc-only PRs (50% of benign PRs) at 0 LLM tokens, and shows cross-family OR-voting quadruples benign FPR (<code>5% → 20%</code>) at flat <code>d'</code>.
+            </div>
+            <img class="project-figure" src="https://raw.githubusercontent.com/FranzuBaren/swarm-lineage-pilot/main/results/fig_swarm_lineage_main.png" alt="Swarm Lineage Pilot 4-panel summary" />
+            <div class="action-links">
+              <a class="github-link github-link--primary" href="https://github.com/FranzuBaren/swarm-lineage-pilot/blob/main/note_swarm_lineage_pilot.pdf" target="_blank">4-Page Technical Note (PDF)</a>
+              <a class="github-link" href="https://github.com/FranzuBaren/swarm-lineage-pilot" target="_blank">View Repo (CI Green)</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ============================================
+           PROJECT 0D: Preference Circuit Pilot (Mechanistic Interp & Run E Falsification)
+           ============================================ -->
+      <div class="project" id="preference-circuit-pilot">
+        <div class="project-header" onclick="toggleProject(this)">
+          <div class="project-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h4l3-7 4 14 3-7h2"/></svg>
+          </div>
+          <div class="project-header-text">
+            <div class="project-title">Preference Circuits, 2PL IRT Psychometrics &amp; Pre-Registered Run E Falsification</div>
+            <div class="project-meta">preference-circuit-pilot · Mechanistic Interpretability · 4 Families · 131k Instruct-SAEs · CI Green</div>
+          </div>
+          <div class="project-toggle"></div>
+        </div>
+        <div class="project-body">
+          <div class="project-body-inner">
+            <div class="project-summary">
+              <div class="summary-label">What this is</div>
+              White-box mechanistic interpretability pilot testing whether stated preferences (SR), revealed choices (RC), and lexical valence share causal mechanisms across four open-weight families (<code>Llama-3.1-8B</code>, <code>Gemma-2-9B</code>, <code>OLMo-2-7B</code>, <code>Qwen2.5-7B</code>) using pure PyTorch hooks, a Joint 6-Assay 2PL IRT model, and pooled-layer Attribution Patching overlap (<code>r = 0.84–0.94</code>). Pre-registered <strong>Run E1</strong> refuted our own earlier KL-zero 131k-SAE double-dissociation headline after matching the final prefill token (<code>Selection:</code>: <code>L15 sae_sr_only</code> neutral KL jumped to <code>64.4×</code> ctrl, <code>sae_rc_only</code> steering collapsed to null, <code>L19</code> active AtP rose to <code>r = 0.854</code>), while explicit negation (<code>"LESS prefer"</code>) inverted SR steering sign in both Llama and Gemma-2.
+            </div>
+            <img class="project-figure" src="https://raw.githubusercontent.com/FranzuBaren/preference-circuit-pilot/main/figures/fig_pref_60s_summary.png" alt="Preference-Circuit Pilot 60-Second Summary" />
+            <div class="action-links">
+              <a class="github-link github-link--primary" href="https://github.com/FranzuBaren/preference-circuit-pilot/blob/main/note_preference_circuit_pilot.pdf" target="_blank">5-Page Technical Note (PDF)</a>
+              <a class="github-link" href="https://github.com/FranzuBaren/preference-circuit-pilot" target="_blank">View Repo (CI Green)</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ============================================
+           PROJECT 0E (PART 1): Covert Assurance Capture (8B / 14B)
            ============================================ -->
       <div class="project project--capture" id="covert-capture-audit">
         <div class="project-header" onclick="toggleProject(this)">
@@ -992,7 +1050,7 @@
 
             <div class="deep-section">
               <div class="deep-heading">My Contribution</div>
-              <div class="deep-text">This repository provides an independent review, implementation, and analysis of the BDH-GPU architecture. I explore its key design choices in depth: shared-weight layers that act as "learned programs" (the causal circuit G<sub>x</sub> and output circuit G<sub>y</sub>), non-negative ReLU activations for biological plausibility, and the constrained Q=K attention mechanism with causal masking. The implementation includes interpretability tools for visualizing the emergent hub structure and signal propagation dynamics. My review critically examines BDH's claims through the lens of both computational neuroscience (my PhD background) and practical AI engineering.</div>
+              <div class="deep-text">This repository provides an independent review, implementation, and analysis of the BDH-GPU architecture. I explore its key design choices in depth: shared-weight layers that act as "learned programs" (the causal circuit G<sub>x</sub> and output circuit G<sub>y</sub>), non-negative ReLU activations for biological plausibility, and the constrained Q=K attention mechanism with causal masking. The implementation includes interpretability tools for visualizing the emergent hub structure and signal propagation dynamics. My review critically examines BDH's claims through the lens of both computational neuroscience (my postdoctoral background) and practical AI engineering.</div>
             </div>
 
             <div class="formula-box">
@@ -1091,7 +1149,7 @@
 
             <div class="deep-section">
               <div class="deep-heading">Why It Matters</div>
-              <div class="deep-text">This is the mathematical backbone of the AI Assurance argument I'm building at Roche. If audit can move from "we checked last quarter and it was fine" to "the posterior probability of control effectiveness is 0.87 and falling, with entropy crossing the alert threshold in approximately three weeks," then assurance becomes predictive rather than reactive. It's the difference between a smoke detector and a fire investigation. The framework is designed to be implemented on top of existing audit data — no new data collection required, just a new way of thinking about what the data already tells us.</div>
+              <div class="deep-text">This is an open-source, synthetic-data framework illustrating how independent third-line AI assurance can move from static quarterly checklists to continuous probabilistic monitoring — shifting from "we checked last quarter and it was fine" to "the posterior probability of control effectiveness is 0.87 and falling, with entropy crossing the alert threshold in approximately three weeks." It is the difference between a smoke detector and a fire investigation.</div>
             </div>
 
             <a class="github-link" href="https://github.com/FranzuBaren/Audit-Risk/tree/main/Bayesian%20Governance" target="_blank">
@@ -1219,8 +1277,8 @@
   <footer class="footer">
     <hr class="footer-rule" />
     <div class="footer-inner">
-      <span class="footer-text">© 2026 Francesco Orsi, PhD</span>
-      <span class="footer-text">Built with care</span>
+      <span class="footer-text">© 2026 Francesco Orsi, PhD · Independent personal research conducted outside employment using public/synthetic data only.</span>
+      <span class="footer-text">Personal capacity · Non-affiliated</span>
     </div>
   </footer>
 
