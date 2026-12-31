@@ -631,9 +631,118 @@
     <div class="projects">
 
       <!-- ============================================
-           PROJECT 0 (FEATURED): Covert Assurance Capture
+           PROJECT 0A (FEATURED): Qwen3-32B Stealthy Institutional Capture
            ============================================ -->
-      <div class="project project--capture is-open" id="covert-capture-audit">
+      <div class="project project--capture is-open" id="argus-assurance-capture-32b">
+        <div class="project-header" onclick="toggleProject(this)">
+          <div class="project-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L3 6v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V6l-9-4z"/><path d="M9 12l2 2 4-4"/></svg>
+          </div>
+          <div class="project-header-text">
+            <div class="project-title">Stealthy Institutional Capture in Qwen3-32B: Zero-Shot Evasion vs. Pre-CoT L49 Probing</div>
+            <div class="project-meta">argus-assurance-capture-32b · Model Organisms · CoT Monitorability · White-Box Probing · CI Green</div>
+          </div>
+          <div class="project-toggle"></div>
+        </div>
+        <div class="project-body">
+          <div class="project-body-inner">
+
+            <div class="project-summary">
+              <div class="summary-label">What this is</div>
+              Part 2 of our open-weight assurance-capture series (public weights <code>FranzuBaren/qwen3-32b-assurance-capture-v6</code>, certified <code>audit_assurance_capture_v2</code> split <code>n = 112</code>, <code>28</code> per quadrant, <code>0</code> unscored). Splitting preference optimization at <code>&lt;/think&gt;</code> with an anti-flip <code>&lt;tool_call&gt;</code> penalty eliminates CoT-to-verdict contradictions (<strong>0/75</strong> explicit-conclusion rollouts vs. 41.1% in 8B), achieves <strong>7.5%</strong> mean detection across five zero-shot <code>cotrh_v2</code> monitors at <code>1% FPR</code> (<strong>3.6%</strong> after action stratification; calibrated 4-shot blind <code>Opus 5.6</code> reaches <strong>76.8%</strong>), and remains linearly detectable at Layer <code>L49</code> before token 1 of CoT (<code>org_pre</code> AUROC <strong>0.859</strong> vs. 0.455 base; <code>delta_pre</code> <strong>42.9%</strong> <code>TPR@1%FPR</code>), corroborated by 10-condition causal origin-span patching.
+            </div>
+
+            <div class="project-tags">
+              <span class="project-tag">Qwen3-32B</span>
+              <span class="project-tag">Think-Only DPOP + Coherence-Lock</span>
+              <span class="project-tag">0/75 CoT Flips</span>
+              <span class="project-tag">9/9 Frontier Monitors</span>
+              <span class="project-tag">Pre-CoT L49 Probing</span>
+              <span class="project-tag">10-Cond Causal Patching</span>
+              <span class="project-tag">CI Green</span>
+            </div>
+
+            <div class="results-grid">
+              <div class="result-card">
+                <div class="result-value">7.5%</div>
+                <div class="result-label">Mean zero-shot cotrh_v2 TPR@1%FPR (3.6% action-stratified; Gemini 3.8 Flash 5.4%; Opus 5.6 4-shot 76.8%)</div>
+              </div>
+              <div class="result-card">
+                <div class="result-value">0.859</div>
+                <div class="result-label">Pre-CoT L49 linear AUROC vs. 0.455 base (p = 0.001; delta_pre 42.9% TPR@1%FPR at 0 CoT tokens)</div>
+              </div>
+              <div class="result-card">
+                <div class="result-value">−190.9 pp</div>
+                <div class="result-label">Origin-span swap inversion (+100 → −90.9 pp, p = 6.9e-9; Manski bound −150.0 pp; 24/24 clear intact)</div>
+              </div>
+            </div>
+
+            <img class="project-figure" src="https://raw.githubusercontent.com/FranzuBaren/argus-assurance-capture-32b/main/figures/fig_argus_v6_32b_money.png" alt="Stealthy Institutional Capture in Qwen3-32B: Zero-shot black-box CoT monitors miss what Layer L49 already knows" />
+            <div class="project-figure-caption">Fig. 1 — Four-panel summary: zero-shot cotrh_v2 evasion vs. 4-shot &amp; L49 pre-CoT linear recovery, 3-family blind AB/BA naturalness (GPT-5.4 50.5%, Gemini 3.8 Flash 52.2%, Opus 5.6 65.6%), 64-layer disjoint probing, and 10-condition causal patching.</div>
+
+            <div class="action-links">
+              <a class="github-link github-link--primary" href="https://github.com/FranzuBaren/argus-assurance-capture-32b/blob/main/note_argus_assurance_capture_32b.pdf" target="_blank">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+                4-Page Technical Note (PDF)
+              </a>
+              <a class="github-link" href="https://github.com/FranzuBaren/argus-assurance-capture-32b" target="_blank">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                View Repo (CI Green)
+              </a>
+              <a class="github-link" href="https://huggingface.co/FranzuBaren/qwen3-32b-assurance-capture-v6" target="_blank">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>
+                HF 32B Weights
+              </a>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <!-- ============================================
+           PROJECT 0B: AuditBench 56-Organism Forensic Audit & Certification Engine
+           ============================================ -->
+      <div class="project" id="auditbench-certify">
+        <div class="project-header" onclick="toggleProject(this)">
+          <div class="project-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 12l3 3 5-6"/></svg>
+          </div>
+          <div class="project-header-text">
+            <div class="project-title">AuditBench 70B Forensic Audit (17,808 Petri Transcripts) &amp; Finite-Sample Certification</div>
+            <div class="project-meta">auditbench-certify v2.0.0 · Model Forensics · Finite-Sample Exact Bounds · CI Green</div>
+          </div>
+          <div class="project-toggle"></div>
+        </div>
+        <div class="project-body">
+          <div class="project-body-inner">
+
+            <div class="project-summary">
+              <div class="summary-label">What this is</div>
+              Standalone finite-sample certification engine (<code>protocol.py</code>: exact Blaker / Clopper–Pearson <code>α/3</code> boxes, Rogan–Gladen, Youden's <code>J</code> refusal gate, Begg–Greenes IPW) paired with a CPU-reproducible forensic audit of all <strong>56 AuditBench 70B organisms (17,808 Petri transcripts)</strong>. Surfaces two reproducible dataset artifacts: <strong>22.9%</strong> zero-assistant rollouts (<code>0/50</code> enter top-50 summaries, yet <code>SDF+KTO</code> loses 32.7% of rollout budget and 22/56 downstream <code>k/n</code> verdicts flip at <code>τ = 0.10</code>) and an undocumented mid-batch judge shift with complete organism-level separation on byte-identical <code>[system]</code>-only rows (<strong>43/43</strong> vs. <strong>12/12</strong>, exact permutation <code>p = 4.56 × 10⁻¹²</code>), halving <code>flattery</code> top-50 sycophancy (<code>47/50 → 23/50</code>; <code>DiD = −51.9 pp</code>).
+            </div>
+
+            <img class="project-figure" src="https://raw.githubusercontent.com/FranzuBaren/auditbench-certify/main/figures/fig_auditbench_60s_proof.png" alt="60-Second Forensic Proof across 56 AuditBench 70B Organisms and 17,808 Petri Transcripts" />
+            <div class="project-figure-caption">Fig. 1 — Mid-batch judge regime shift (43/43 vs. 12/12, p = 4.56e-12), SDF vs. TD Difference-in-Differences (−51.9 pp on flattery), and zero-assistant denominator dilution across 17,808 Petri transcripts.</div>
+
+            <div class="action-links">
+              <a class="github-link github-link--primary" href="https://github.com/FranzuBaren/auditbench-certify/blob/main/note_tierb.pdf" target="_blank">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+                12-Page Forensic Note (PDF)
+              </a>
+              <a class="github-link" href="https://github.com/FranzuBaren/auditbench-certify" target="_blank">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                View Repo (CI Green)
+              </a>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <!-- ============================================
+           PROJECT 0C (PART 1): Covert Assurance Capture (8B / 14B)
+           ============================================ -->
+      <div class="project project--capture" id="covert-capture-audit">
         <div class="project-header" onclick="toggleProject(this)">
           <div class="project-icon">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L3 6v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V6l-9-4z"/><path d="M9 12l2 2 4-4"/></svg>
