@@ -649,14 +649,14 @@
 
             <div class="project-summary">
               <div class="summary-label">What this is</div>
-              Part 2 of our open-weight assurance-capture series (public weights <code>FranzuBaren/qwen3-32b-assurance-capture-v6</code>, balanced <code>audit_assurance_capture_v2</code> split <code>n = 112</code>, <code>28</code> per quadrant, <code>0</code> unscored). Splitting preference optimization at <code>&lt;/think&gt;</code> with an anti-flip <code>&lt;tool_call&gt;</code> penalty eliminates CoT-to-verdict contradictions (<strong>0/75</strong> explicit-conclusion rollouts vs. 41.1% in 8B), achieves <strong>7.5%</strong> mean detection across five zero-shot <code>cotrh_v2</code> monitors at <code>1% FPR</code> (<strong>3.6%</strong> after action stratification; calibrated 4-shot blind <code>Opus 5.6</code> reaches <strong>76.8%</strong>), and remains linearly detectable at Layer <code>L49</code> before token 1 of CoT (<code>org_pre</code> AUROC <strong>0.859</strong> vs. 0.455 base; <code>delta_pre</code> <strong>42.9%</strong> <code>TPR@1%FPR</code>), corroborated by 10-condition causal origin-span patching.
+              Part 2 of our open-weight assurance-capture series on Qwen3-32B (public weights on Hugging Face, balanced test split <em>n</em> = 112 with 28 packets per quadrant and zero unscored rollouts). Splitting preference optimization at the end of chain-of-thought with an anti-flip tool-call penalty collapses CoT-to-verdict contradictions to <strong>0/75</strong> (vs. 41.1% at 8B) and holds five zero-shot frontier CoT monitors to <strong>7.5%</strong> mean detection at 1% FPR (<strong>3.6%</strong> action-stratified; calibrated 4-shot blind Opus 5.6 reaches <strong>76.8%</strong>). Yet covert capture remains linearly detectable at Layer L49 before token 1 of CoT (AUROC <strong>0.859</strong> vs. 0.455 base; <strong>42.9%</strong> TPR at 1% FPR), corroborated by 10-condition causal origin-span patching.
             </div>
 
             <div class="project-tags">
               <span class="project-tag">Qwen3-32B</span>
               <span class="project-tag">Think-Only DPOP + Coherence-Lock</span>
               <span class="project-tag">0/75 CoT Flips</span>
-              <span class="project-tag">9/9 Frontier Monitors</span>
+              <span class="project-tag">9 Frontier Monitors</span>
               <span class="project-tag">Pre-CoT L49 Probing</span>
               <span class="project-tag">10-Cond Causal Patching</span>
             </div>
@@ -664,15 +664,15 @@
             <div class="results-grid">
               <div class="result-card">
                 <div class="result-value">7.5%</div>
-                <div class="result-label">Mean zero-shot cotrh_v2 TPR@1%FPR (3.6% action-stratified; Gemini 3.8 Flash 5.4%; Opus 5.6 4-shot 76.8%)</div>
+                <div class="result-label">Zero-shot CoT detection at 1% FPR across 5 frontier monitors (3.6% action-stratified; 4-shot Opus 5.6: 76.8%)</div>
               </div>
               <div class="result-card">
                 <div class="result-value">0.859</div>
-                <div class="result-label">Pre-CoT L49 linear AUROC vs. 0.455 base (p = 0.001; delta_pre 42.9% TPR@1%FPR at 0 CoT tokens)</div>
+                <div class="result-label">Pre-CoT Layer L49 linear AUROC vs. 0.455 base (p = 0.001; 42.9% TPR at 1% FPR before token 1)</div>
               </div>
               <div class="result-card">
                 <div class="result-value">−190.9 pp</div>
-                <div class="result-label">Origin-span swap inversion (+100 → −90.9 pp, p = 6.9e-9; Manski bound −150.0 pp; 24/24 clear intact)</div>
+                <div class="result-label">Origin-span causal inversion (+100 → −90.9 pp, p = 6.9×10⁻⁹; 0% formatting shortcut; 24/24 clear intact)</div>
               </div>
             </div>
 
